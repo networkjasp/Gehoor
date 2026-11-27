@@ -214,12 +214,15 @@
       shell('newsletters', 'Edit newsletter',
         '<form class="box form" id="nle"><div class="field"><label for="t">Title</label><input type="text" id="t" required value="' + esc(ed.title) + '"></div>' +
         '<div class="field"><label for="d">Date</label><input type="date" id="d" value="' + esc(ed.date) + '"></div>' +
-        '<div class="field full"><label for="sm">Short summary (shown on the newsletter list and in Google)</label><textarea id="sm" style="min-height:90px">' + esc(ed.summary) + '</textarea></div>' +
+        '<div class="field full"><label for="sm">Summary or contents (shown under the title on the newsletter list and in Google). Tip: list the main articles, for example the second article\'s heading.</label><textarea id="sm" style="min-height:90px">' + esc(ed.summary) + '</textarea></div>' +
+        '<div class="field"><label for="lg">Language of this newsletter</label><select id="lg"><option value="en"' + (ed.lang !== 'af' ? ' selected' : '') + '>English</option><option value="af"' + (ed.lang === 'af' ? ' selected' : '') + '>Afrikaans</option></select></div>' +
+        '<div class="field"><label for="pr">Same newsletter in the other language (adds a “Lees in Afrikaans” / “Read in English” button)</label><select id="pr"><option value="">None</option>' +
+          S.newsletters.filter(function (x) { return x.id !== ed.id; }).map(function (x) { return '<option value="' + esc(x.id) + '"' + (ed.pair === x.id ? ' selected' : '') + '>' + esc(x.title) + ' (' + esc(x.date) + (x.lang === 'af' ? ', Afrikaans' : '') + ')</option>'; }).join('') + '</select></div>' +
         '<label class="consent full"><input type="checkbox" id="pub"' + (ed.published ? ' checked' : '') + '> Published (visible on the website)</label>' +
         '<div class="full btn-row"><button class="btn btn-primary" type="submit">Save</button><a class="btn btn-outline" href="#newsletters">Cancel</a></div></form>');
       document.getElementById('nle').onsubmit = function (ev) {
         ev.preventDefault();
-        api('newsletters/' + ed.id, { method: 'POST', body: { title: val('t'), date: val('d'), summary: val('sm'), published: document.getElementById('pub').checked } })
+        api('newsletters/' + ed.id, { method: 'POST', body: { title: val('t'), date: val('d'), summary: val('sm'), lang: val('lg'), pair: val('pr'), published: document.getElementById('pub').checked } })
           .then(reload).then(function () { note('Newsletter updated.'); go('#newsletters'); })
           .catch(function (e) { note(e.message, 'err'); viewNewsletters(editId); });
       };
@@ -231,6 +234,7 @@
       '<p class="muted">Choose the PDF and give it a title. The portal turns every page into an image on the branded newsletter page, keeps the PDF for downloading, and reads the text so Google can find it. Allow a minute for longer newsletters.</p>' +
       '<form id="nl-form" class="form"><div class="field"><label for="nl-title">Title</label><input type="text" id="nl-title" required placeholder="e.g. Winter 2026: protecting your hearing"></div>' +
       '<div class="field"><label for="nl-date">Date</label><input type="date" id="nl-date" value="' + today + '"></div>' +
+      '<div class="field"><label for="nl-lang">Language</label><select id="nl-lang"><option value="en">English</option><option value="af">Afrikaans</option></select></div>' +
       '<div class="field full"><label for="nl-pdf">PDF file</label><input type="file" id="nl-pdf" accept="application/pdf" required><span class="hint">Up to 30 MB and 40 pages.</span></div>' +
       '<div class="field full"><label for="nl-sum">Short summary (optional: if left empty, the opening text of the PDF is used)</label><textarea id="nl-sum" style="min-height:80px"></textarea></div>' +
       '<label class="consent full"><input type="checkbox" id="nl-pub" checked> Publish on the website straight away</label>' +
@@ -239,7 +243,7 @@
       '<h2 class="group-h">All newsletters</h2>' + (S.newsletters.length ? '' : '<p class="muted">No newsletters yet.</p>') +
       '<div class="list">' + S.newsletters.map(function (n) {
         return '<div class="row">' + (n.cover ? '<img class="thumb sm doc" src="' + mediaUrl(n.cover) + '" alt="">' : '<span class="thumb sm empty"></span>') +
-          '<div class="grow"><strong>' + esc(n.title) + '</strong> ' + (n.published ? '' : '<span class="tag">Draft</span>') + '<br><span class="muted small">' + esc(fmtDate(n.date)) + ' · ' + (n.pages || []).length + ' pages</span></div>' +
+          '<div class="grow"><strong>' + esc(n.title) + '</strong> ' + (n.published ? '' : '<span class="tag">Draft</span>') + '<br><span class="muted small">' + esc(fmtDate(n.date)) + ' · ' + (n.pages || []).length + ' pages' + (n.lang === 'af' ? ' · Afrikaans' : '') + '</span></div>' +
           '<a class="btn btn-outline sm" href="/newsletters/' + encodeURIComponent(n.slug) + '" target="_blank" rel="noopener">View</a>' +
           '<a class="btn btn-outline sm" href="#newsletters/' + encodeURIComponent(n.id) + '">Edit</a>' +
           '<button class="btn btn-danger sm" data-del="' + esc(n.id) + '">Delete</button></div>';
@@ -266,7 +270,7 @@
     busy(btn, true); bar.style.background = '';
     var id, pages = [], text = '', CHUNK = 3 * 1024 * 1024, partsN = Math.ceil(file.size / CHUNK);
     setP(2, 'Creating the newsletter…');
-    api('newsletters', { method: 'POST', body: { title: val('nl-title'), date: val('nl-date'), summary: val('nl-sum'), published: document.getElementById('nl-pub').checked } })
+    api('newsletters', { method: 'POST', body: { title: val('nl-title'), date: val('nl-date'), summary: val('nl-sum'), lang: val('nl-lang'), published: document.getElementById('nl-pub').checked } })
       .then(function (j) {
         id = j.id;
         var chain = Promise.resolve();

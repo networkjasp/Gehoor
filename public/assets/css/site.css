@@ -417,3 +417,9 @@ html[data-contrast="1"] .ci-brand-mark { background:#fff;border-radius:4px;paddi
 }
 /* On phones the menu wraps to several lines, so the header scrolls away instead of covering the page */
 @media (max-width: 720px) { .site-header { position: static; } }
+
+/* Active menu item: blue highlight, as on the previous site (René's review, Nov 2026) */
+.site-nav ul a[aria-current="page"],
+.header-in .site-nav ul a[aria-current="page"] { background: var(--blue); color: #fff; border-bottom-color: transparent; border-radius: 6px; padding-inline: 9px; margin-inline: -7px; }
+.site-nav ul a[aria-current="page"]:hover { color: #fff; background: var(--navy, #142949); }
+html[data-contrast="1"] .site-nav ul a[aria-current="page"] { color: #000; }
