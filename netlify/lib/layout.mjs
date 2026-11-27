@@ -112,7 +112,7 @@ function pageHeader(active) {
 ${navItems.map(([key, label, p]) => `        <li><a href="${e(url(p))}"${key === active ? ' aria-current="page"' : ''}>${e(label)}</a></li>`).join('\n')}
       </ul>
     </nav>
-    <a class="btn btn-primary nav-cta" href="/contact/#form" data-track="cta_click">Make an appointment</a>
+    <a class="btn btn-primary nav-cta" href="/contact/" data-track="cta_click">Make an appointment</a>
   </div>
 </header>
 <main id="main">
@@ -156,7 +156,7 @@ ${navItems.map(([, label, p]) => `        <li><a href="${e(url(p))}">${e(label)}
 </footer>
 <nav class="action-bar" aria-label="Quick contact">
   <a href="tel:${e(setting('phone_intl'))}" data-track="phone_click">${icon('phone', 22)}<span>Call</span></a>
-${wa ? `  <a href="${e(wa)}" data-track="whatsapp_click">${icon('whatsapp', 22)}<span>WhatsApp</span></a>\n` : ''}  <a class="primary" href="/contact/#form" data-track="cta_click">${icon('mail', 22)}<span>Make an appointment</span></a>
+${wa ? `  <a href="${e(wa)}" data-track="whatsapp_click">${icon('whatsapp', 22)}<span>WhatsApp</span></a>\n` : ''}  <a class="primary" href="/contact/" data-track="cta_click">${icon('mail', 22)}<span>Make an appointment</span></a>
 </nav>
 <div class="cookie-banner" id="consent" role="dialog" aria-modal="false" aria-labelledby="consent-h" hidden>
   <div class="consent-in">
@@ -200,7 +200,7 @@ ${members.map(([slot, name, key, href]) => {
 `;
 }
 
-export function cta_band(title = 'Ready to hear better?', text = 'Send us a message and our friendly reception team will find a time that suits you.') {
+export function cta_band(title = 'Ready to hear better?', text = 'Call, email or WhatsApp our friendly reception team and they\'ll find a time that suits you.') {
   return `<section class="cta-band">
   <div class="wrap cta-in">
     <div>
@@ -208,7 +208,7 @@ export function cta_band(title = 'Ready to hear better?', text = 'Send us a mess
       <p>${e(text)}</p>
     </div>
     <div class="cta-actions">
-      <a class="btn btn-green btn-lg" href="/contact/#form" data-track="cta_click">Make an appointment</a>
+      <a class="btn btn-green btn-lg" href="/contact/" data-track="cta_click">Make an appointment</a>
       <span class="cta-alt">or call <a href="tel:${e(setting('phone_intl'))}" data-track="phone_click">${e(setting('phone'))}</a></span>
     </div>
   </div>
@@ -225,7 +225,7 @@ export function page_hero(eyebrow, title, intro, slot, crumbs) {
         <h1>${e(title)}</h1>
         <p class="lead">${e(intro)}</p>
         <div class="cta-actions">
-          <a class="btn btn-primary btn-lg" href="/contact/#form" data-track="cta_click">Make an appointment</a>
+          <a class="btn btn-primary btn-lg" href="/contact/" data-track="cta_click">Make an appointment</a>
           <span class="cta-alt">or call <a href="tel:${e(setting('phone_intl'))}" data-track="phone_click">${e(setting('phone'))}</a></span>
         </div>
       </div>

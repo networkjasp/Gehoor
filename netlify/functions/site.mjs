@@ -75,6 +75,8 @@ export default async (req, context) => {
   if (m) {
     const out = P.newsletterPage(m[1]);
     if (out) return html(out);
+    const moved = P.newsletterAlias(m[1]);
+    if (moved) return redirect('/newsletters/' + moved);
   }
   return html(P.notFound(), 404);
 };

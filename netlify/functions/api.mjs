@@ -202,8 +202,8 @@ export default async (req, context) => {
         if (!title) throw new HttpError(400, 'Please enter a title.');
         const date = /^\d{4}-\d{2}-\d{2}$/.test(b.date) ? b.date : new Date().toISOString().slice(0, 10);
         let slug = slugify(title), n = 2;
-        while (all.some((x) => x.slug === slug)) slug = `${slugify(title)}-${n++}`;
-        const nl = { id: `${date}-${rand(3)}`, slug, title, date, summary: str(b.summary, 400), pdf: '', pages: [], cover: '', text: '',
+        while (all.some((x) => x.slug === slug || (x.aliases || []).includes(slug))) slug = `${slugify(title)}-${n++}`;
+        const nl = { id: `${date}-${rand(3)}`, slug, title, date, summary: str(b.summary, 400), lang: b.lang === 'af' ? 'af' : 'en', pdf: '', pages: [], cover: '', text: '',
           published: false, publishWhenReady: !!b.published, created: new Date().toISOString() };
         all.push(nl);
         await writeJSON('newsletters', all);
@@ -258,8 +258,21 @@ export default async (req, context) => {
         if (!title) throw new HttpError(400, 'Please enter a title.');
         if (title !== nl.title) {
           let slug = slugify(title), n = 2;
-          while (all.some((x) => x.slug === slug && x.id !== nl.id)) slug = `${slugify(title)}-${n++}`;
-          nl.slug = slug;
+          while (all.some((x) => x.id !== nl.id && (x.slug === slug || (x.aliases || []).includes(slug)))) slug = `${slugify(title)}-${n++}`;
+          if (slug !== nl.slug) {
+            // Keep the old address working: /newsletters/<old> redirects to the new one
+            nl.aliases = [...new Set([...(nl.aliases || []), nl.slug])].filter((a) => a !== slug).slice(-10);
+            nl.slug = slug;
+          }
+        }
+        if ('lang' in b) nl.lang = b.lang === 'af' ? 'af' : 'en';
+        if ('pair' in b) {
+          const target = b.pair ? all.find((x) => x.id === b.pair && x.id !== nl.id) : null;
+          // Unlink old partners, then link both ways
+          for (const x of all) if (x.id !== nl.id && (x.pair === nl.id || (target && x.pair === target.id && x.id !== target.id))) delete x.pair;
+          if (nl.pair && nl.pair !== target?.id) { const old = all.find((x) => x.id === nl.pair); if (old && old.pair === nl.id) delete old.pair; }
+          if (target) { if (target.pair && target.pair !== nl.id) { const o2 = all.find((x) => x.id === target.pair); if (o2) delete o2.pair; } nl.pair = target.id; target.pair = nl.id; }
+          else delete nl.pair;
         }
         nl.title = title;
         if (/^\d{4}-\d{2}-\d{2}$/.test(b.date)) nl.date = b.date;

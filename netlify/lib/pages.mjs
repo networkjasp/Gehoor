@@ -1,5 +1,5 @@
 /** Page templates. Each returns a complete HTML document. */
-import { e, url, absUrl, media, nl2br, setting, practices, team, team_photo_url, newsletters, format_date, whatsapp_link, icon, slot_img, slot_plain, hero_slides } from './helpers.mjs';
+import { e, url, absUrl, media, nl2br, setting, practices, team, team_photo_url, newsletters, format_date, whatsapp_link, icon, slot_img, slot_plain, hero_slides, image_url } from './helpers.mjs';
 import { practices as PRACTICES } from './content.mjs';
 import { pageHead, pageFooter, members_of, cta_band, page_hero } from './layout.mjs';
 
@@ -20,7 +20,7 @@ export function home() {
   const CI_ICONS = { test: 'icon-hearing-tests', child: 'icon-babies-children', heart: 'icon-newborn', wave: 'icon-tinnitus', ear: 'icon-hearing-aids', shield: 'icon-protection' };
   const services = [
     ['test', 'Hearing tests', 'Full diagnostic testing in a soundproof booth, with results explained the same day.', 'services/#hearing-tests'],
-    ['child', 'Babies & children', 'Child-friendly testing from birth, school-readiness screening and follow-up.', 'babies-and-children/'],
+    ['child', 'Babies & Children', 'Child-friendly testing from birth, school hearing screening and follow-up.', 'babies-and-children/'],
     ['heart', 'Newborn hearing screening', 'Screening for newborns at Life Eugene Marais Hospital, right across the road.', 'babies-and-children/#newborn'],
     ['wave', 'Tinnitus & hyperacusis', 'Ringing in your ears or sensitivity to sound is treatable. We build a plan around you.', 'services/#tinnitus'],
     ['ear', 'Hearing aids & fittings', 'Rexton, Unitron, Widex and Signia, with a trial period and lifelong aftercare.', 'hearing-aids/'],
@@ -33,7 +33,7 @@ export function home() {
       <h1>Audiologists in the Moot, Pretoria, since 1999</h1>
       <p class="lead">Hearing tests for babies, children and adults, tinnitus care and hearing aids, with personal care from a team that knows you by name. <span lang="af">Ons help graag!</span></p>
       <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="${e(url('contact/#form'))}" data-track="cta_click">Make an appointment</a>
+        <a class="btn btn-primary btn-lg" href="${e(url('contact/'))}" data-track="cta_click">Make an appointment</a>
         <span class="cta-alt">or call <a href="tel:${e(setting('phone_intl'))}" data-track="phone_click">${e(setting('phone'))}</a>${(wa) ? ` · <a href="${e(wa)}" data-track="whatsapp_click">WhatsApp us</a>` : ''}</span>
       </div>
       <ul class="ticks">
@@ -146,7 +146,7 @@ ${((m.hpcsa)) ? `          <p class="reg">HPCSA ${e(m.hpcsa)}</p>` : ''}
       <p class="eyebrow">Battery Club</p>
       <h2 id="club-h">Buy 5 packs of batteries, get the 6th free</h2>
       <p>Open to everyone, including people who aren't our patients. Ask at reception, or send us a message with your battery size.</p>
-      <a class="text-link light" href="${e(url('contact/?subject=battery#form'))}">Join the Battery Club ${icon('arrow', 18)}</a>
+      <a class="text-link light" href="${e(url('contact/'))}">Join the Battery Club ${icon('arrow', 18)}</a>
     </div>
     <div class="panel" style="background:var(--bg);border:1px solid var(--line)">
       <p class="eyebrow">Mediese fonds · Medical aid</p>
@@ -344,7 +344,7 @@ export function services() {
       <span class="icon-tile">${icon('battery', 28)}</span>
       <h2 style="margin-top:14px">Battery Club</h2>
       <p>Buy 5 packs of hearing aid batteries and get the 6th free. Open to everyone, including people who aren't our patients.</p>
-      <a class="text-link light" href="${e(url('contact/?subject=battery#form'))}">Join the Battery Club ${icon('arrow', 18)}</a>
+      <a class="text-link light" href="${e(url('contact/'))}">Join the Battery Club ${icon('arrow', 18)}</a>
     </div>
   </div>
 </section>
@@ -356,7 +356,7 @@ export function about() {
   const all = team();
   const aud = all.filter((m) => m.group === 'audiologist');
   const sup = all.filter((m) => m.group !== 'audiologist');
-  return page({ path: 'about-us/', breadcrumbs: [['About us', 'about-us/']] }, 'about-us', `${page_hero('Oor ons · About us', 'Caring for the Moot\'s hearing since 1999',
+  return page({ path: 'about-us/', breadcrumbs: [['About us', 'about-us/']] }, 'about-us', `${page_hero('Oor ons · About us', 'Caring for the Moot\'s hearing',
     'What a privilege it has been to serve the people of the Moot and beyond for more than ' + (new Date().getFullYear() - 1999) + ' years. We\'re an independent practice: we recommend what\'s right for you, not what a manufacturer wants sold.',
     'about_hero', [['About us', 'about-us/']])}
 
@@ -513,9 +513,9 @@ export function children() {
     ['2 – 4 years', 'Speaks in sentences, is understood by family, and hears you from another room.'],
     ['School age', "Follows instructions in class, keeps up with reading, and doesn't turn the TV up loud."],
   ];
-  return page({ path: 'babies-and-children/', breadcrumbs: [['Babies & children', 'babies-and-children/']], schema: [faqLd(faq)] }, 'babies-and-children', `${page_hero('Babas & kinders · Babies & children', 'Hearing care for babies and children',
+  return page({ path: 'babies-and-children/', breadcrumbs: [['Babies & Children', 'babies-and-children/']], schema: [faqLd(faq)] }, 'babies-and-children', `${page_hero('Babas & kinders · Babies & Children', 'Hearing care for babies and children',
     'Good hearing is the foundation of speech, language and learning. We test children of every age, from their first days, gently and with lots of patience.',
-    'children_hero', [['Babies & children', 'babies-and-children/']])}
+    'children_hero', [['Babies & Children', 'babies-and-children/']])}
 
 <section class="section tint" id="newborn">
   <div class="wrap split">
@@ -534,11 +534,27 @@ export function children() {
   </div>
 </section>
 
+<section class="section" id="child-tests">
+  <div class="wrap split reverse">
+    <div class="split-text">
+      <p class="eyebrow">Toddlers to teens</p>
+      <h2>Hearing tests made for children</h2>
+      <p>In our soundproof booth, children listen for soft sounds and answer with a button, a toy or a game. We match the test to your child's age and attention span, so it feels like play rather than a test.</p>
+      <ul class="checklist">
+        <li>${icon('check', 18)} Play audiometry and speech testing</li>
+        <li>${icon('check', 18)} Middle-ear checks for ear infections and fluid</li>
+        <li>${icon('check', 18)} Results explained the same day, with a report for your doctor or school</li>
+      </ul>
+    </div>
+    <div class="split-media">${slot_img('children_test', 'rounded', 'Child hearing test in the booth', true, '4 / 3')}${image_url('children_baby') ? `<div style="margin-top:16px">${slot_img('children_baby', 'rounded', 'Baby hearing test', true, '4 / 3')}</div>` : ''}</div>
+  </div>
+</section>
+
 <section class="section" aria-labelledby="k-h">
   <h2 id="k-h" class="sr-only">At a glance</h2>
   <div class="wrap grid">
     <div class="card"><span class="icon-tile">${icon('child', 28)}</span><h3>Child hearing tests</h3><p>Play-based tests matched to your child's age, plus middle-ear checks for ear infections and fluid.</p></div>
-    <div class="card"><span class="icon-tile">${icon('doc', 28)}</span><h3>School-readiness screening</h3><p>Hearing and listening checks before Grade R or Grade 1, with reports for teachers and therapists.</p></div>
+    <div class="card"><span class="icon-tile">${icon('doc', 28)}</span><h3>School hearing screening</h3><p>Hearing and listening checks before Grade R or Grade 1, with reports for teachers and therapists.</p></div>
     <div class="card"><span class="icon-tile">${icon('shield', 28)}</span><h3>Swim plugs for grommets</h3><p>Custom swim plugs that keep water out after grommets, so your child can keep swimming.</p></div>
   </div>
 </section>
@@ -661,6 +677,7 @@ ${((n.cover)) ? `
         <div class="body">
           <time datetime="${e(n.date)}">${e(format_date(n.date))}</time>
           <h2 style="font-size:1.1rem;margin:0">${e(n.title)}</h2>
+${n.lang === 'af' ? '          <span class="small" lang="af" style="font-weight:700;color:var(--blue)">Afrikaans</span>\n' : ''}
 ${((n.summary)) ? `          <p class="muted small" style="margin:0">${e(n.summary)}</p>` : ''}
         </div>
       </a>
@@ -700,7 +717,7 @@ export function privacy() {
     <h2 id="collect">2. What we collect</h2>
     <h3>Through this website</h3>
     <ul>
-      <li><strong>Contact form:</strong> your name, email address, phone number (optional), preferred practice and language, the topic and your message.</li>
+      <li><strong>When you email, phone or WhatsApp us:</strong> your name, contact details and whatever you choose to tell us in your message.</li>
       <li><strong>Technical information:</strong> your IP address is used briefly to block spam and abuse, and is stored only in scrambled (hashed) form.</li>
       <li><strong>Analytics, only if you accept:</strong> anonymous information about the pages you visit, your device type and how you arrived at the site.</li>
     </ul>
@@ -833,7 +850,7 @@ export function notFound() {
   const links = [
     ['services/', 'Services', 'Hearing tests, tinnitus care, ear protection and repairs'],
     ['hearing-aids/', 'Hearing aids', 'Brands, styles and how we choose with you'],
-    ['babies-and-children/', 'Babies & children', "Newborn screening and children's hearing tests"],
+    ['babies-and-children/', 'Babies & Children', "Newborn screening and children's hearing tests"],
     ['medical-aid/', 'Medical aid', 'How claims for hearing care work'],
     ['about-us/', 'About us', 'Meet our audiologists'],
     ['newsletters/', 'Newsletters', 'Hearing tips and practice news'],
@@ -844,7 +861,7 @@ export function notFound() {
     <h1>Sorry, we couldn't find that page</h1>
     <p class="lead" style="margin:0 auto 24px">It may have moved when we updated our website. One of these pages should help.</p>
     <div class="cta-actions" style="justify-content:center">
-      <a class="btn btn-primary btn-lg" href="${e(url('contact/#form'))}">Make an appointment</a>
+      <a class="btn btn-primary btn-lg" href="${e(url('contact/'))}">Make an appointment</a>
       <span class="cta-alt">or go to the <a href="${e(url())}">homepage</a></span>
     </div>
   </div>
@@ -893,7 +910,7 @@ export function contact(params = new URLSearchParams()) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <a href="/contact/" aria-current="page">Contact</a></nav>
     <p class="eyebrow">Kontak · Contact</p>
     <h1>Contact our friendly team</h1>
-    <p class="lead">Send us a message and we'll get back to you within one working day to arrange your appointment. Or call us, we're happy to help.</p>
+    <p class="lead">Call, email or WhatsApp us to make an appointment. Our reception team will find a time that suits you.</p>
     <ul class="contact-methods">
       <li>${icon('phone', 20)} <a href="tel:${e(setting('phone_intl'))}" data-track="phone_click">${e(setting('phone'))}</a></li>
       <li>${icon('mail', 20)} <a href="mailto:${e(setting('email'))}" data-track="email_click">${e(setting('email'))}</a></li>
@@ -901,43 +918,16 @@ ${wa ? `      <li>${icon('whatsapp', 20)} <a href="${e(wa)}" data-track="whatsap
   </div>
 </section>
 
-<section class="section" id="form" style="padding-top:32px">
-  <div class="wrap split" style="align-items:flex-start">
-    <div class="split-text" style="flex-basis:560px">
-      <div class="panel" style="background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow)">
-        <h2>Send us a message</h2>
-        <div class="form-status" role="status" aria-live="polite"></div>
-        <form class="form" id="contact-form" name="contact" method="post" action="/__forms.html" novalidate data-validate data-netlify-ajax netlify-honeypot="website">
-          <input type="hidden" name="form-name" value="contact">
-          <input type="hidden" name="subject" value="Website enquiry">
-          <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-          <div class="field"><label for="name">Full name</label><input type="text" id="name" name="name" autocomplete="name" required minlength="2" maxlength="100" data-msg="Please enter your name."></div>
-          <div class="field"><label for="email">Email address</label><input type="email" id="email" name="email" autocomplete="email" required maxlength="150" data-msg="Please enter a valid email address, like name@example.com."></div>
-          <div class="field"><label for="phone">Cellphone <span class="muted">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" pattern="[\\d\\s\\+\\(\\)\\-]{9,20}" maxlength="20" data-msg="Please check your phone number, for example 082 123 4567."></div>
-          <div class="field"><label for="topic">What is it about?</label>
-            <select id="topic" name="topic">
-${Object.entries(TOPICS).map(([k, v]) => `              <option value="${e(v)}"${k === topic ? ' selected' : ''}>${e(v)}</option>`).join('\n')}
-            </select></div>
-          <div class="field"><label for="practice">Preferred practice</label>
-            <select id="practice" name="practice"><option>Either</option><option>Rietfontein</option><option>Les Marais</option></select></div>
-          <div class="field"><label for="lang">Preferred language</label>
-            <select id="lang" name="lang"><option>Afrikaans</option><option>English</option></select></div>
-          <div class="field full"><label for="message">Your message</label><textarea id="message" name="message" required minlength="5" maxlength="5000" data-msg="Please tell us a little about what you need." placeholder="For example: I'd like a hearing test, mornings suit me best."></textarea></div>
-          <div class="full"><label class="consent"><input type="checkbox" id="consent" name="consent" value="Yes" required data-msg="Please tick the box so we may use your details to reply."> <span>I agree that Gehoor in die Moot may use these details to reply to me, as set out in the <a href="/privacy/">privacy policy</a>.</span></label></div>
-          <div class="full"><button class="btn btn-primary btn-lg" type="submit">Send message</button> <span class="small muted">We reply within one working day.</span></div>
-        </form>
-      </div>
+<section class="section" id="hours" style="padding-top:32px">
+  <div class="wrap grid-2">
+    <div class="panel">
+      <h2 style="font-size:1.3rem">Office hours</h2>
+      <p style="margin:0">${icon('clock', 18)} ${e(setting('hours'))}</p>
+      <p class="muted small" style="margin:8px 0 0">Closed on weekends and public holidays.</p>
     </div>
-    <div class="split-media" style="flex-basis:340px">
-      <div class="panel">
-        <h2 style="font-size:1.3rem">Office hours</h2>
-        <p style="margin:0">${icon('clock', 18)} ${e(setting('hours'))}</p>
-        <p class="muted small" style="margin:8px 0 0">Closed on weekends and public holidays.</p>
-      </div>
-      <div class="panel navy" style="margin-top:20px">
-        <h2 style="font-size:1.3rem">Good to know</h2>
-        <p style="margin:0">You don't need a referral. We claim from your medical aid for you. Both practices have secure parking and are wheelchair-friendly.</p>
-      </div>
+    <div class="panel navy">
+      <h2 style="font-size:1.3rem">Good to know</h2>
+      <p style="margin:0">You don't need a referral. We claim from your medical aid for you. Both practices have secure parking and are wheelchair-friendly.</p>
     </div>
   </div>
 </section>
@@ -965,6 +955,12 @@ ${practices().map((p) => `      <div class="loc">
   return page({ path: 'contact/', breadcrumbs: [['Contact', 'contact/']] }, 'contact', body);
 }
 
+/** Old address of a newsletter whose title was changed in the portal: returns the current slug. */
+export function newsletterAlias(slug) {
+  const n = newsletters().find((x) => Array.isArray(x.aliases) && x.aliases.includes(slug));
+  return n ? n.slug : '';
+}
+
 export function newsletterPage(slug) {
   const all = newsletters();
   const idx = all.findIndex((n) => n.slug === slug);
@@ -972,6 +968,7 @@ export function newsletterPage(slug) {
   const n = all[idx];
   const newer = all[idx - 1];
   const older = all[idx + 1];
+  const pair = n.pair ? all.find((x) => x.id === n.pair && x.id !== n.id) : null;
   const desc = n.summary || String(n.text || '').replace(/\s+/g, ' ').slice(0, 150) || 'Newsletter from Gehoor in die Moot audiologists, Pretoria.';
   const cover = n.cover ? media(n.cover) : '';
   const meta = {
@@ -993,7 +990,10 @@ export function newsletterPage(slug) {
           <h1 style="margin:4px 0 0">${e(n.title)}</h1>
         </div>
       </div>
-      ${n.pdf ? `<a class="btn btn-green" href="${e(media(n.pdf))}" download>${icon('download', 18)} Download PDF</a>` : ''}
+      <div class="btn-row">
+        ${pair ? `<a class="btn btn-outline-light" href="/newsletters/${e(pair.slug)}" hreflang="${n.lang === 'af' ? 'en' : 'af'}">${n.lang === 'af' ? 'Read in English' : 'Lees in Afrikaans'}</a>` : ''}
+        ${n.pdf ? `<a class="btn btn-green" href="${e(media(n.pdf))}" download>${icon('download', 18)} Download PDF</a>` : ''}
+      </div>
     </div>
 ${n.summary ? `    <p style="margin:18px 0 0;max-width:46em;opacity:.92">${e(n.summary)}</p>\n` : ''}  </div>
 </section>

@@ -4,7 +4,7 @@ The website and management portal for Gehoor in die Moot, built to run on **Netl
 
 - **Pages** are created by Netlify Functions and cached on Netlify's CDN, so they load fast everywhere.
 - **Portal content** (team, photos, newsletters, page titles, settings) is stored in **Netlify Blobs**, Netlify's built-in storage. It needs no setup and is never stored in GitHub.
-- **Contact form** messages go through **Netlify Forms**, which emails each one to the practice and filters spam.
+- **Appointments** are made by phone, email or WhatsApp. The contact form was removed after René's review in November 2026.
 
 ## 1. Put the files on GitHub
 
@@ -16,13 +16,9 @@ See `UPLOAD-TO-GITHUB.md`. In short: create a **private** repository, then uploa
 2. Netlify reads `netlify.toml` and fills in the build settings itself (publish folder `public`, functions folder `netlify/functions`). Don't change anything.
 3. Click **Deploy**. After about a minute, the site is live on a `*.netlify.app` address. No environment variables are needed.
 
-## 3. Turn on the contact form emails (one time)
+## 3. Contact form (removed)
 
-1. In Netlify open **Forms**. The form called **contact** appears after the first deploy. If Netlify asks, click **Enable form detection** and redeploy once.
-2. Open **Project configuration › Notifications › Emails and webhooks › Form submission notifications**. Add an **Email notification** to `admin@gehoorindiemoot.co.za` for the form `contact`.
-3. Send yourself a test message from the Contact page.
-
-Spam protection: a hidden honeypot field, a minimum time to fill in the form and a links filter run in the visitor's browser. Netlify's own spam filter (Akismet) runs on every submission.
+At the practice's request (René's review, November 2026) the Contact page no longer has a "Send us a message" form. Every "Make an appointment" button now opens the Contact page, which lists the phone number, email address and WhatsApp. Messages sent before the change stay in Netlify under **Forms**, and in **Portal › Messages**. If the form is wanted back later, it can be restored from the GitHub history.
 
 ## 4. Your domain
 
@@ -59,11 +55,14 @@ Google Analytics, Search Console, WhatsApp, phone numbers and similar details ar
 
 ## What's built in
 
-- **Pages:** Home, Services, About us, Hearing aids, Babies & children, Medical aid, Newsletters, Contact, Privacy policy (POPIA) and Terms & conditions, plus a custom 404 page.
+- **Pages:** Home, Services, About us, Hearing aids, Babies & Children, Medical aid, Newsletters, Contact, Privacy policy (POPIA) and Terms & conditions, plus a custom 404 page.
 - **Portal:**
   - Team: photos, qualifications and HPCSA numbers.
   - Images: every photo and logo on the site, with alt text required.
   - Newsletters: upload a PDF, and each page becomes an image on the branded newsletter page. The PDF stays downloadable and its text is indexed.
+    - The summary is shown under the title on the newsletter list. Use it for the second heading or a list of the articles.
+    - Mark each newsletter as English or Afrikaans, and link the two versions of the same issue to add a "Lees in Afrikaans" / "Read in English" button.
+    - Changing a title keeps the old web address working: it redirects to the new one.
   - SEO & sharing: edit page titles and descriptions, with Google and social previews.
   - Messages and Settings, including password change.
   - Every change is live within seconds, because the CDN cache is cleared automatically.
@@ -102,4 +101,4 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:8888. Content is stored in `.local-store/` and contact-form posts are saved there instead of emailed.
+Then open http://localhost:8888. Content is stored in `.local-store/`.
